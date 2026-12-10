@@ -75,7 +75,7 @@ export const INITIAL_POSTS = [
     location: '제주 애월',
     regionId: 'jeju',
     tags: ['제주도', '혼자여행', '독립서점', '필름기록'],
-    coverImage: createPastelIllustration('제주 애월의 오후', '#BAE6FD', '#DDD6FE'),
+    coverImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Canola_Flowers_Jeju_Island-_%EC%A0%9C%EC%A3%BC%EB%8F%84_%EC%9C%A0%EC%B1%84%EA%BD%83.jpg/1280px-Canola_Flowers_Jeju_Island-_%EC%A0%9C%EC%A3%BC%EB%8F%84_%EC%9C%A0%EC%B1%84%EA%BD%83.jpg',
     likes: 24,
     comments: [
       {
@@ -98,7 +98,7 @@ export const INITIAL_POSTS = [
     location: '서울 연남동',
     regionId: 'seoul',
     tags: ['다꾸', '주말일상', '홈카페', '라벤더'],
-    coverImage: createPastelIllustration('라벤더 밀크티와 다꾸', '#DDD6FE', '#E0F2FE'),
+    coverImage: 'https://upload.wikimedia.org/wikipedia/commons/2/29/Lavender_Wedding_Cupcakes_%283832150940%29.jpg',
     likes: 18,
     comments: [],
   },
@@ -114,7 +114,7 @@ export const INITIAL_POSTS = [
     location: '일본 교토',
     regionId: 'kyoto',
     tags: ['교토', '가모강', '아침산책', '일본여행'],
-    coverImage: createPastelIllustration('교토 가모강 아침', '#C7D2FE', '#BAE6FD'),
+    coverImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/JP_%E6%97%A5%E6%9C%AC_Japan_%E4%BA%AC%E9%83%BD_Kyoto_%E9%B4%A8%E5%B7%9D_Kamo_River_Bridge_view_1128am_morning_June_2026_N13P_01.jpg/1280px-JP_%E6%97%A5%E6%9C%AC_Japan_%E4%BA%AC%E9%83%BD_Kyoto_%E9%B4%A8%E5%B7%9D_Kamo_River_Bridge_view_1128am_morning_June_2026_N13P_01.jpg',
     likes: 31,
     comments: [
       {
@@ -137,7 +137,7 @@ export const INITIAL_POSTS = [
     location: '서재 책상',
     regionId: null,
     tags: ['에세이', '생각정리', '마음기록'],
-    coverImage: createPastelIllustration('느리게 걷는 연습', '#E9D5FF', '#BAE6FD'),
+    coverImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/A_person_with_curly_hair_writes_in_an_open_notebook%2C_surrounded_by_scattered_pages_and_a_vintage_camera_on_the_table.jpg/1280px-A_person_with_curly_hair_writes_in_an_open_notebook%2C_surrounded_by_scattered_pages_and_a_vintage_camera_on_the_table.jpg',
     likes: 27,
     comments: [],
   },
@@ -153,7 +153,7 @@ export const INITIAL_POSTS = [
     location: '강원 강릉',
     regionId: 'gangneung',
     tags: ['강릉', '겨울바다', '노을', '포토로그'],
-    coverImage: createPastelIllustration('강릉 파스텔 노을', '#BAE6FD', '#C4B5FD'),
+    coverImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Beach_in_Gangneung_%2855439566654%29.jpg/1280px-Beach_in_Gangneung_%2855439566654%29.jpg',
     likes: 22,
     comments: [],
   },

@@ -31,7 +31,19 @@ function safeWrite(key, value) {
 }
 
 export function loadPosts() {
-  return safeRead(KEYS.POSTS, INITIAL_POSTS);
+  const saved = safeRead(KEYS.POSTS, INITIAL_POSTS);
+  const initialMap = new Map(INITIAL_POSTS.map((p) => [p.id, p]));
+  return saved.map((post) => {
+    const initial = initialMap.get(post.id);
+    if (
+      initial &&
+      typeof post.coverImage === 'string' &&
+      post.coverImage.startsWith('data:image/svg+xml')
+    ) {
+      return { ...post, coverImage: initial.coverImage };
+    }
+    return post;
+  });
 }
 
 export function savePosts(posts) {
