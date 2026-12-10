@@ -36,7 +36,7 @@ const COSMOS_IMAGE_URL =
 export function loadPosts() {
   const saved = safeRead(KEYS.POSTS, INITIAL_POSTS);
   const initialMap = new Map(INITIAL_POSTS.map((p) => [p.id, p]));
-  return saved.map((post) => {
+  const updated = saved.map((post) => {
     const initial = initialMap.get(post.id);
     if (
       initial &&
@@ -53,6 +53,12 @@ export function loadPosts() {
     }
     return post;
   });
+
+  const nonsanPost = initialMap.get('post-nonsan-topjeong');
+  if (nonsanPost && !updated.some((p) => p.id === 'post-nonsan-topjeong')) {
+    return [nonsanPost, ...updated];
+  }
+  return updated;
 }
 
 export function savePosts(posts) {

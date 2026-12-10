@@ -64,6 +64,22 @@ export function createPastelIllustration(title, accent = '#C4B5FD', secondary = 
 
 export const INITIAL_POSTS = [
   {
+    id: 'post-nonsan-topjeong',
+    title: '논산 탑정호 출렁다리, 잔잔한 물빛 산책',
+    excerpt: '충남 논산의 너른 탑정호를 가로지르는 출렁다리 위를 천천히 걸었다. 맑은 호수 수면 위로 부서지는 햇살과 선선한 바람 덕분에 마음이 한결 가벼워졌다.',
+    content: `충남 논산의 너른 탑정호를 가로지르는 출렁다리 위를 천천히 걸었다. 맑은 호수 수면 위로 부서지는 햇살과 선선한 바람 덕분에 마음이 한결 가벼워졌다.\n\n해 질 녘 호수 데크길을 따라 산책하며 오늘의 여유를 사진과 노트에 담아보았다.`,
+    category: '여행',
+    date: '2026-12-10',
+    mood: 'wander',
+    weather: 'breeze',
+    location: '충남 논산 탑정호',
+    regionId: null,
+    tags: ['논산', '탑정호', '출렁다리', '여행기록'],
+    coverImage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/View_of_Tapjeong_Reservoir_from_an_observation_building_on_a_jetty._September_2014.jpg/1280px-View_of_Tapjeong_Reservoir_from_an_observation_building_on_a_jetty._September_2014.jpg',
+    likes: 0,
+    comments: [],
+  },
+  {
     id: 'post-jeju-spring',
     title: '제주의 푸른 바람과 유채꽃 사이를 걷던 오후',
     excerpt: '애월 해안도로를 따라 걷다 마주한 작은 책방, 그리고 바다가 보이는 창가 자리에서 마신 따뜻한 유자차 이야기.',
