@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Gowun Batang", Georgia, serif;
+  --font-hand: "Gaegu", cursive, sans-serif;
+
+  --color-lavender-50: #F8F7FF;
+  --color-lavender-100: #F1EDFF;
+  --color-lavender-200: #E4DCFF;
+  --color-lavender-300: #CEC0FF;
+  --color-lavender-400: #A78BFA;
+  --color-lavender-500: #8B5CF6;
+
+  --color-sky-50: #F0F9FF;
+  --color-sky-100: #E0F2FE;
+  --color-sky-200: #BAE6FD;
+  --color-sky-300: #7DD3FC;
+  --color-sky-400: #38BDF8;
+  --color-sky-500: #0EA5E9;
+
+  --color-paper: #FFFDFB;
+  --color-ink: #312E49;
+  --color-ink-muted: #6E6A86;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #F6F5FF;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    /* 은은한 파스텔 모눈종이 배경 */
+    background-color: #F7F6FF;
+    background-image:
+      linear-gradient(to right, rgba(167, 139, 250, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.font-serif-kr {
+  font-family: var(--font-serif);
+}
+
+/* 다이어리 종이 카드 */
+.diary-card {
+  background-color: var(--color-paper);
+  border: 1.5px solid #E5E0FA;
+  box-shadow:
+    0 6px 20px -6px rgba(139, 92, 246, 0.12),
+    0 2px 6px -1px rgba(56, 189, 248, 0.08);
+}
+
+/* 상단 반투명 마스킹 테이프 장식 */
+.washi-tape {
+  position: relative;
+}
+.washi-tape::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 84px;
+  height: 20px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(196, 181, 253, 0.65),
+    rgba(196, 181, 253, 0.65) 8px,
+    rgba(186, 230, 253, 0.65) 8px,
+    rgba(186, 230, 253, 0.65) 16px
+  );
+  border-left: 2px dotted rgba(255, 255, 255, 0.7);
+  border-right: 2px dotted rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 4px rgba(49, 46, 73, 0.08);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.washi-tape-sky::before {
+  background: linear-gradient(
+    90deg,
+    rgba(186, 230, 253, 0.8),
+    rgba(224, 242, 254, 0.85)
+  );
+  transform: translateX(-50%) rotate(2deg);
+}
+
+/* 폴라로이드 사진 프레임 */
+.polaroid-frame {
+  background: #FFFFFF;
+  padding: 12px 12px 26px 12px;
+  border: 1px solid #EAE6FA;
+  box-shadow:
+    0 8px 22px -6px rgba(49, 46, 73, 0.12),
+    0 2px 6px rgba(167, 139, 250, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.polaroid-frame:hover {
+  transform: translateY(-4px) rotate(0deg) !important;
+  box-shadow:
+    0 14px 28px -8px rgba(139, 92, 246, 0.2),
+    0 4px 10px rgba(56, 189, 248, 0.15);
+}
+
+/* 다이어리 노트 줄선 배경 */
+.lined-paper {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 31px,
+    rgba(167, 139, 250, 0.14) 32px
+  );
+  background-size: 100% 32px;
+  line-height: 32px;
+}
