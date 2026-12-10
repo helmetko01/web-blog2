@@ -59,7 +59,19 @@ export function saveLikedIds(ids) {
 }
 
 export function loadPhotos() {
-  return safeRead(KEYS.PHOTOS, INITIAL_PHOTOS);
+  const saved = safeRead(KEYS.PHOTOS, INITIAL_PHOTOS);
+  const initialMap = new Map(INITIAL_PHOTOS.map((p) => [p.id, p]));
+  return saved.map((photo) => {
+    const initial = initialMap.get(photo.id);
+    if (
+      initial &&
+      typeof photo.image === 'string' &&
+      photo.image.startsWith('data:image/svg+xml')
+    ) {
+      return { ...photo, image: initial.image };
+    }
+    return photo;
+  });
 }
 
 export function savePhotos(photos) {

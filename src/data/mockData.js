@@ -214,7 +214,7 @@ export const INITIAL_PHOTOS = [
     date: '2026.12.02',
     caption: '파도 소리를 들으며 마신 따뜻한 유자차',
     tilt: '-rotate-2',
-    image: createPastelIllustration('애월 창가', '#BAE6FD', '#E0F2FE'),
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Hyeopjae.jpg/1280px-Hyeopjae.jpg',
   },
   {
     id: 'photo-2',
@@ -223,7 +223,7 @@ export const INITIAL_PHOTOS = [
     date: '2026.11.28',
     caption: '비 오는 날 책상 위 작은 행복들',
     tilt: 'rotate-1',
-    image: createPastelIllustration('라벤더 다꾸', '#DDD6FE', '#F1EDFF'),
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Lavandula_angustifolia_%28English_lavender%29%2C_flower_spikes_%28SaatPilot%29.jpg/1280px-Lavandula_angustifolia_%28English_lavender%29%2C_flower_spikes_%28SaatPilot%29.jpg',
   },
   {
     id: 'photo-3',
@@ -232,7 +232,7 @@ export const INITIAL_PHOTOS = [
     date: '2026.11.19',
     caption: '오전 7시, 아무도 없는 강변 산책로',
     tilt: '-rotate-1',
-    image: createPastelIllustration('가모강 아침', '#C7D2FE', '#BAE6FD'),
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Kamo-gawa_in_Kyoto_Birds_feeding_hdsr_S5_01.jpg/1280px-Kamo-gawa_in_Kyoto_Birds_feeding_hdsr_S5_01.jpg',
   },
   {
     id: 'photo-4',
@@ -241,7 +241,7 @@ export const INITIAL_PHOTOS = [
     date: '2026.11.01',
     caption: '연보라빛으로 물들던 겨울 바다 노을',
     tilt: 'rotate-2',
-    image: createPastelIllustration('강릉 노을', '#BAE6FD', '#DDD6FE'),
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/DSC_7615_Evening_calm_beachside_caf%C3%A9_seating_under_soft_lights_with_a_pastel_sunset_and_silhouetted_trees_by_the_shore.jpg/1280px-DSC_7615_Evening_calm_beachside_caf%C3%A9_seating_under_soft_lights_with_a_pastel_sunset_and_silhouetted_trees_by_the_shore.jpg',
   },
   {
     id: 'photo-5',
@@ -250,7 +250,7 @@ export const INITIAL_PHOTOS = [
     date: '2026.10.21',
     caption: '우연히 발견한 초판본 시집 한 권',
     tilt: '-rotate-2',
-    image: createPastelIllustration('서촌 책방', '#E9D5FF', '#E0F2FE'),
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Bookshop_interior_-_geograph.org.uk_-_7540912.jpg/1280px-Bookshop_interior_-_geograph.org.uk_-_7540912.jpg',
   },
   {
     id: 'photo-6',
@@ -259,7 +259,7 @@ export const INITIAL_PHOTOS = [
     date: '2026.10.12',
     caption: '가을 바람에 흔들리던 은빛 물결',
     tilt: 'rotate-1',
-    image: createPastelIllustration('가을 하늘', '#BAE6FD', '#EDE9FE'),
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Grasslands_at_Haneul_Park_in_Seoul.jpg/1280px-Grasslands_at_Haneul_Park_in_Seoul.jpg',
   },
 ];
 
