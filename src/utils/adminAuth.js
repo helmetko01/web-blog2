@@ -1,12 +1,12 @@
 /**
  * 관리자(본인) 인증 및 세션 유틸리티
- * 기본 비밀번호: cloud2026 (관리 모드에서 변경 가능)
+ * SHA-256 해시 비교를 통해 관리자 비밀번호를 검증합니다.
  */
 
-const SESSION_KEY = 'cloud_note_admin_session_v1';
-const HASH_KEY = 'cloud_note_admin_hash_v1';
+const SESSION_KEY = 'cloud_note_admin_session_v2';
+const HASH_KEY = 'cloud_note_admin_hash_v2';
 const DEFAULT_PASSWORD_HASH =
-  '818d540d5ced020a22072cf9459f02f060b770478a1dedd47bbba012c1947a00';
+  '4caa5a93611947ea0eded55ce4e81eb984c9b540203d13030d0214bda23b4ade';
 
 export async function hashPassword(password) {
   if (window.crypto?.subtle) {
@@ -16,8 +16,7 @@ export async function hashPassword(password) {
     const hashArray = Array.from(new Uint8Array(hashBuffer));
     return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
   }
-  // 비보안 컨텍스트 폴백: 기본 비밀번호 직접 비교용
-  return password === 'cloud2026' ? DEFAULT_PASSWORD_HASH : `plain:${password}`;
+  return '';
 }
 
 export function isAdminAuthenticated() {
