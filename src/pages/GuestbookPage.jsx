@@ -12,7 +12,8 @@ const NOTE_COLORS = [
 ];
 
 export default function GuestbookPage() {
-  const { guestbook, addGuestbookEntry, deleteGuestbookEntry } = useBlog();
+  const { guestbook, addGuestbookEntry, deleteGuestbookEntry, isAdmin } =
+    useBlog();
   const [author, setAuthor] = useState('');
   const [message, setMessage] = useState('');
   const [sticker, setSticker] = useState(STICKERS[0]);
@@ -152,14 +153,16 @@ export default function GuestbookPage() {
                   <p className="text-[11px] text-[#6E6A86]">{entry.createdAt}</p>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={() => deleteGuestbookEntry(entry.id)}
-                className="p-1.5 rounded-full text-[#6E6A86]/70 hover:text-rose-500 hover:bg-white/60 transition-colors"
-                aria-label="메모 삭제"
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-              </button>
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => deleteGuestbookEntry(entry.id)}
+                  className="p-1.5 rounded-full text-[#6E6A86]/70 hover:text-rose-500 hover:bg-white/60 transition-colors"
+                  aria-label="메모 삭제"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
 
             <p className="font-hand text-xl text-[#312E49] leading-snug">

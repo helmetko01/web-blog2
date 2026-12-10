@@ -4,13 +4,15 @@ import {
   BookOpen,
   Camera,
   Cloud,
+  Lock,
   MapPin,
   Menu,
   MessageSquareHeart,
-  PenLine,
+  PlusCircle,
   Sparkles,
   X,
 } from 'lucide-react';
+import { useBlog } from '../context/BlogContext';
 import { PROFILE } from '../data/mockData';
 
 const NAV_ITEMS = [
@@ -23,6 +25,7 @@ const NAV_ITEMS = [
 
 export default function Layout() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { isAdmin } = useBlog();
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -68,16 +71,27 @@ export default function Layout() {
             ))}
           </nav>
 
-          {/* 새 일기 쓰기 & 모바일 메뉴 버튼 */}
+          {/* 관리 모드 & 모바일 메뉴 버튼 */}
           <div className="flex items-center gap-2">
-            <Link
-              to="/write"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-lavender-400 to-sky-400 text-white shadow-sm hover:opacity-95 active:scale-98 transition-all"
-            >
-              <PenLine className="w-4 h-4" />
-              <span className="hidden sm:inline">새 일기 쓰기</span>
-              <span className="sm:hidden">쓰기</span>
-            </Link>
+            {isAdmin ? (
+              <Link
+                to="/admin"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold bg-gradient-to-r from-lavender-400 to-sky-400 text-white shadow-sm hover:opacity-95 transition-all"
+              >
+                <PlusCircle className="w-4 h-4" />
+                <span className="hidden sm:inline">카드 추가 (관리)</span>
+                <span className="sm:hidden">관리</span>
+              </Link>
+            ) : (
+              <Link
+                to="/admin"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/80 text-[#6E6A86] border border-lavender-200 hover:text-[#312E49] hover:bg-lavender-50 transition-all"
+                title="관리자 로그인"
+              >
+                <Lock className="w-3.5 h-3.5 text-lavender-400" />
+                <span className="hidden sm:inline">관리 모드</span>
+              </Link>
+            )}
 
             <button
               type="button"

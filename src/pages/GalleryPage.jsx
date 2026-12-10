@@ -4,7 +4,7 @@ import { useBlog } from '../context/BlogContext';
 import { createPastelIllustration } from '../data/mockData';
 
 export default function GalleryPage() {
-  const { photos, addPhoto } = useBlog();
+  const { photos, addPhoto, isAdmin } = useBlog();
   const [activePhoto, setActivePhoto] = useState(null);
   const [showAddForm, setShowAddForm] = useState(false);
 
@@ -54,18 +54,20 @@ export default function GalleryPage() {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowAddForm((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold bg-gradient-to-r from-lavender-400 to-sky-400 text-white shadow-sm hover:opacity-95 self-start sm:self-auto"
-          >
-            <Plus className="w-4 h-4" />
-            <span>폴라로이드 추가</span>
-          </button>
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={() => setShowAddForm((prev) => !prev)}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold bg-gradient-to-r from-lavender-400 to-sky-400 text-white shadow-sm hover:opacity-95 self-start sm:self-auto"
+            >
+              <Plus className="w-4 h-4" />
+              <span>폴라로이드 추가</span>
+            </button>
+          )}
         </div>
 
-        {/* 새 사진 추가 폼 */}
-        {showAddForm && (
+        {/* 새 사진 추가 폼 (관리자 전용) */}
+        {isAdmin && showAddForm && (
           <form
             onSubmit={handleAddPhoto}
             className="mt-6 pt-6 border-t border-lavender-200/70 grid grid-cols-1 sm:grid-cols-2 gap-3"

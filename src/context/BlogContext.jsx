@@ -1,5 +1,11 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import {
+  changeAdminPassword,
+  isAdminAuthenticated,
+  setAdminSession,
+  verifyAdminPassword,
+} from '../utils/adminAuth';
+import {
   loadGuestbook,
   loadLikedIds,
   loadPhotos,
@@ -17,6 +23,7 @@ export function BlogProvider({ children }) {
   const [likedIds, setLikedIds] = useState(() => loadLikedIds());
   const [photos, setPhotos] = useState(() => loadPhotos());
   const [guestbook, setGuestbook] = useState(() => loadGuestbook());
+  const [isAdmin, setIsAdmin] = useState(() => isAdminAuthenticated());
 
   useEffect(() => {
     savePosts(posts);
@@ -78,6 +85,24 @@ export function BlogProvider({ children }) {
     setGuestbook((prev) => prev.filter((e) => e.id !== entryId));
   };
 
+  const loginAdmin = async (password) => {
+    const ok = await verifyAdminPassword(password);
+    if (ok) {
+      setAdminSession(true);
+      setIsAdmin(true);
+    }
+    return ok;
+  };
+
+  const logoutAdmin = () => {
+    setAdminSession(false);
+    setIsAdmin(false);
+  };
+
+  const updateAdminPassword = async (newPassword) => {
+    await changeAdminPassword(newPassword);
+  };
+
   return (
     <BlogContext.Provider
       value={{
@@ -85,6 +110,10 @@ export function BlogProvider({ children }) {
         likedIds,
         photos,
         guestbook,
+        isAdmin,
+        loginAdmin,
+        logoutAdmin,
+        updateAdminPassword,
         addPost,
         deletePost,
         toggleLike,

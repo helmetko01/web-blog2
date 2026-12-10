@@ -15,7 +15,8 @@ import { MOOD_STICKERS, WEATHER_OPTIONS } from '../data/mockData';
 export default function PostDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { posts, likedIds, toggleLike, addComment, deletePost } = useBlog();
+  const { posts, likedIds, toggleLike, addComment, deletePost, isAdmin } =
+    useBlog();
 
   const [author, setAuthor] = useState('');
   const [commentText, setCommentText] = useState('');
@@ -78,34 +79,35 @@ export default function PostDetailPage() {
           <span>일기장 목록으로</span>
         </Link>
 
-        {!confirmDelete ? (
-          <button
-            type="button"
-            onClick={() => setConfirmDelete(true)}
-            className="inline-flex items-center gap-1 text-xs text-[#6E6A86] hover:text-rose-500 px-3 py-1.5 rounded-full hover:bg-rose-50 transition-colors"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-            <span>이 글 삭제</span>
-          </button>
-        ) : (
-          <div className="flex items-center gap-2 bg-rose-50 border border-rose-200 px-3 py-1 rounded-full">
-            <span className="text-xs text-rose-600">정말 삭제할까요?</span>
+        {isAdmin &&
+          (!confirmDelete ? (
             <button
               type="button"
-              onClick={handleDelete}
-              className="text-xs font-semibold text-rose-600 hover:underline"
+              onClick={() => setConfirmDelete(true)}
+              className="inline-flex items-center gap-1 text-xs text-[#6E6A86] hover:text-rose-500 px-3 py-1.5 rounded-full hover:bg-rose-50 transition-colors"
             >
-              삭제
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>이 글 삭제</span>
             </button>
-            <button
-              type="button"
-              onClick={() => setConfirmDelete(false)}
-              className="text-xs text-[#6E6A86] hover:underline"
-            >
-              취소
-            </button>
-          </div>
-        )}
+          ) : (
+            <div className="flex items-center gap-2 bg-rose-50 border border-rose-200 px-3 py-1 rounded-full">
+              <span className="text-xs text-rose-600">정말 삭제할까요?</span>
+              <button
+                type="button"
+                onClick={handleDelete}
+                className="text-xs font-semibold text-rose-600 hover:underline"
+              >
+                삭제
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmDelete(false)}
+                className="text-xs text-[#6E6A86] hover:underline"
+              >
+                취소
+              </button>
+            </div>
+          ))}
       </div>
 
       {/* 다이어리 본문 카드 */}
