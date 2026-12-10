@@ -30,6 +30,9 @@ function safeWrite(key, value) {
   }
 }
 
+const COSMOS_IMAGE_URL =
+  'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Cosmos_bipinnatus_2026_G1.jpg/1280px-Cosmos_bipinnatus_2026_G1.jpg';
+
 export function loadPosts() {
   const saved = safeRead(KEYS.POSTS, INITIAL_POSTS);
   const initialMap = new Map(INITIAL_POSTS.map((p) => [p.id, p]));
@@ -41,6 +44,12 @@ export function loadPosts() {
       post.coverImage.startsWith('data:image/svg+xml')
     ) {
       return { ...post, coverImage: initial.coverImage };
+    }
+    if (
+      post.title?.includes('코스모스') &&
+      (!post.coverImage || post.coverImage.startsWith('data:image/svg+xml'))
+    ) {
+      return { ...post, coverImage: COSMOS_IMAGE_URL };
     }
     return post;
   });
@@ -69,6 +78,12 @@ export function loadPhotos() {
       photo.image.startsWith('data:image/svg+xml')
     ) {
       return { ...photo, image: initial.image };
+    }
+    if (
+      photo.title?.includes('코스모스') &&
+      (!photo.image || photo.image.startsWith('data:image/svg+xml'))
+    ) {
+      return { ...photo, image: COSMOS_IMAGE_URL };
     }
     return photo;
   });
